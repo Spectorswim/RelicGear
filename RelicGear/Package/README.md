@@ -30,6 +30,12 @@ step. Only materials you can farm are charged: trophies, molds, chains and boss 
 station level stays the one the item needed for its last vanilla level. The step is computed from the item's real
 stats, so an item that is already partly upgraded only pays for the missing levels.
 
+### Not covered
+
+Magic (staves and other Galdr Table items) is not changed: staves differ too much in how they deal damage
+(projectile count, area effects, summons, Eitr cost) to be compared fairly across biomes, so they keep their
+vanilla upgrade limit.
+
 ## Safe to remove
 
 Relic Gear follows the same principle as the game's own Forge of Potential: an upgrade only raises the item's

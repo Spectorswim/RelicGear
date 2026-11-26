@@ -13,7 +13,7 @@ namespace RelicGear
     {
         public const string PluginGUID = "spectorswim.relicgear";
         public const string PluginName = "Relic Gear";
-        public const string PluginVersion = "1.0.0";
+        public const string PluginVersion = "1.0.1";
 
         private void Awake()
         {

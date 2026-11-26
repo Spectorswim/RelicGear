@@ -486,14 +486,23 @@ namespace RelicGear
             {
                 if (req == null || req.m_resItem == null || req.m_upgraderResource) continue;
                 string name = req.m_resItem.name;
+                ItemDrop resItem = req.m_resItem;
                 if (IsExcludedResource(name)) continue;
+
+                // The vanilla Skoll & Hati knife (Mistlands rung) needs nothing from the Mistlands: Iron, Black
+                // Metal and Fine Wood are all available before it. Yggdrasil wood replaces the Fine Wood.
+                if (costPrefab == "KnifeSkollAndHati" && name == "FineWood")
+                {
+                    ItemDrop ygg = ItemDropOf(db, "YggdrasilWood");
+                    if (ygg != null) { resItem = ygg; name = "YggdrasilWood"; }
+                }
 
                 int amount = 0;
                 if (level4) amount = req.GetAmount(4);
                 else for (int q = 1; q <= 4; q++) amount += req.GetAmount(q);
                 if (amount <= 0) continue;
 
-                if (!sums.ContainsKey(name)) { sums[name] = 0; drops[name] = req.m_resItem; order.Add(name); }
+                if (!sums.ContainsKey(name)) { sums[name] = 0; drops[name] = resItem; order.Add(name); }
                 sums[name] += amount;
             }
             foreach (string name in order)
